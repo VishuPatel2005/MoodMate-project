@@ -14,29 +14,8 @@ To create a digital companion that helps users monitor their emotional state and
 
 ## Technologies Used
 - Python
-- (Add backend framework if used)
-- (Add database if used)
-- (Add frontend tech if used)
-
+- 
 ## How to Run
 
 1. Install required dependencies
-2. Run the main application file:
-
-```bash
-python main.py
-```
-
-## Future Improvements
-- Add mood analytics dashboard
-- AI-based mood suggestions
-- Voice interaction support
-- Reminder notifications
-- Mobile application version
-
-## Project Status
-Active development 🚀
-
----
-
-Made with by Vishu Patel
+2. Run the main application file
