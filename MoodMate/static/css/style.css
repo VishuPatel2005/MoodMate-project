@@ -1,0 +1,79 @@
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f0f4f8;
+}
+
+.chat-bubble-user {
+    background-color: #3b82f6;
+    color: white;
+}
+
+.chat-bubble-bot {
+    background-color: #e5e7eb;
+    color: #1f2937;
+}
+
+.suggestion-card {
+    transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+}
+
+.suggestion-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1),
+                0 4px 6px -2px rgba(0, 0, 0, 0.05);
+}
+
+/* Custom scrollbar for chat */
+#chat-window::-webkit-scrollbar {
+    width: 6px;
+}
+#chat-window::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+#chat-window::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 3px;
+}
+#chat-window::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Suggestion container styling */
+.suggestion-container {
+    background: #f8f9fa;
+    margin-top: 20px;
+    position: relative;
+    z-index: 5;
+    padding: 2rem;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+/* ---- FIXED CAMERA OVERLAY ---- */
+#webcam-container {
+    position: relative;
+    width: 640px;   /* You can adjust or use 100% */
+    height: 480px;  /* Must match aspect ratio of your camera */
+    margin: 20px auto;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+#webcam, #overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+#overlay {
+    pointer-events: none;
+    z-index: 10;
+}
+

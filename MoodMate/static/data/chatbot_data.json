@@ -1,0 +1,10 @@
+{
+  "keywords": {
+    "sad": "I'm sorry to hear that. Try a breathing exercise to calm your mind.",
+    "down": "It's okay to feel that way. How about listening to some relaxing music?",
+    "stressed": "Stress can be tough. I suggest you try a mindfulness exercise.",
+    "angry": "Feeling angry? A short meditation can help you find your calm.",
+    "happy": "That's wonderful! Why not write down what's making you happy today?"
+  },
+  "default_response": "I'm here to listen. How can I help you feel better?"
+}

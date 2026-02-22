@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MoodMate - Wellness Companion</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f0f4f8;
+            overflow-x: hidden; /* Fix right-side overflow */
+        }
+
+        .chat-bubble-user {
+            background-color: #3b82f6;
+            color: white;
+        }
+
+        .chat-bubble-bot {
+            background-color: #e5e7eb;
+            color: #1f2937;
+        }
+
+        .suggestion-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -2px rgba(0,0,0,0.05);
+        }
+
+        #chat-window::-webkit-scrollbar {
+            width: 6px;
+        }
+        #chat-window::-webkit-scrollbar-track {
+            background: #f1f1f1;
+        }
+        #chat-window::-webkit-scrollbar-thumb {
+            background: #888;
+            border-radius: 3px;
+        }
+        #chat-window::-webkit-scrollbar-thumb:hover {
+            background: #555;
+        }
+
+        /* Webcam container */
+        #webcam-container {
+            position: relative;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            background-color: #000;
+            border-radius: 1rem;
+            overflow: hidden;
+            width: 100%; /* ensure container never exceeds parent */
+        }
+
+        #webcam-container video, 
+        #webcam-container canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 1rem;
+            object-fit: cover;
+        }
+
+        #loading-message {
+            position: absolute;
+            width: 100%;
+            text-align: center;
+            top: 50%;
+            transform: translateY(-50%);
+            color: white;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <div id="main-app" class="mx-auto p-4 md:p-8 max-w-full lg:max-w-5xl">
+        <!-- Header -->
+        <header class="flex justify-between items-center mb-8 md:mb-12 flex-wrap">
+            <div class="flex-1 min-w-0">
+                <h1 class="text-4xl font-bold text-gray-800 truncate">Wellness Companion</h1>
+                <p class="text-gray-500 truncate">Your space for mental clarity and peace.</p>
+            </div>
+            <a href="{{ url_for('profile') }}" class="bg-white p-3 rounded-full shadow-md hover:bg-gray-100 transition ml-4 flex-shrink-0">
+                <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="lucide lucide-user"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            </a>
+        </header>
+
+        <main class="grid grid-cols-1 lg:grid-cols-3 gap-6 w-full">
+            <!-- Left/Main Column -->
+            <div class="lg:col-span-2 space-y-8 w-full">
+                <!-- Emotion Detection Area -->
+                <div class="bg-white p-6 rounded-2xl shadow-lg w-full">
+                    <h2 class="text-xl font-bold mb-4 text-gray-700">Real-Time Emotion Detection</h2>
+                    <div id="webcam-container" class="aspect-video w-full">
+                        <video id="webcam" autoplay muted playsinline></video>
+                        <canvas id="overlay"></canvas>
+                        <div id="loading-message">
+                            <p>Loading models, please wait...</p>
+                        </div>
+                    </div>
+                    <div class="text-center mt-4">
+                        <button id="start-button" class="px-6 py-2 bg-blue-500 text-white font-semibold rounded-lg hover:bg-blue-600 transition">Start Camera</button>
+                        <p class="text-xs text-gray-500 mt-2">
+                            <strong>Privacy First:</strong> Your camera data is processed locally on your device and is never uploaded.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Response Area -->
+                <div id="response-area" class="hidden w-full">
+                    <div id="response-content" class="bg-white p-6 rounded-2xl shadow-lg w-full">
+                        <!-- Keep your previous suggestions and dynamic content unchanged -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Right Column: Chatbot -->
+            <div class="bg-white p-6 rounded-2xl shadow-lg flex flex-col w-full">
+                <h2 class="text-xl font-bold mb-4 text-gray-700 flex items-center">
+                    <i data-lucide="bot" class="mr-2"></i> Wellness Buddy
+                </h2>
+                <div id="chat-window" class="flex-grow bg-gray-50 rounded-lg p-4 overflow-y-auto h-64 md:h-96 mb-4 w-full">
+                    <div class="text-sm text-gray-500 text-center mb-4">This is a safe space. Feel free to share what's on your mind.</div>
+                    <div class="flex justify-start mb-2">
+                        <div class="chat-bubble-bot p-3 rounded-lg max-w-xs">
+                            Hello! How can I support you today?
+                        </div>
+                    </div>
+                    <!-- Suggestions remain exactly the same as before -->
+                </div>
+                <div class="flex w-full">
+                    <input id="chat-input" type="text" class="w-full p-3 border rounded-l-lg focus:outline-none focus:ring-2 focus:ring-blue-500" placeholder="Type your message...">
+                    <button onclick="sendMessage()" class="bg-blue-500 text-white p-3 rounded-r-lg hover:bg-blue-600">
+                        <i data-lucide="send"></i>
+                    </button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- JS Libraries -->
+    <script src="{{ url_for('static', filename='js/face-api.min.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/chatbot.js') }}"></script>
+
+</body>
+</html>

@@ -1,0 +1,49 @@
+{
+  "sad": {
+    "title": "Feeling Blue?",
+    "activities": [
+      { "type": "breathing", "title": "Breathing Exercise", "description": "Calm your mind with a guided breathing animation." },
+      { "type": "music", "title": "Relaxation Music", "description": "Listen to some soothing tunes to lift your spirits.", "audio": "/static/audio/calm_music.mp3" },
+      { "type": "quotes", "title": "Motivational Quotes", "description": "Read a quote to inspire positivity." }
+    ]
+  },
+  "angry": {
+    "title": "Take a moment to reset.",
+    "activities": [
+      { "type": "mindfulness", "title": "Grounding Exercise", "description": "Focus on your senses to reconnect with the present." },
+      { "type": "music", "title": "Meditation Audio", "description": "Listen to a short meditation session.", "audio": "/static/audio/calm_music.mp3" }
+    ]
+  },
+  "happy": {
+    "title": "Spread the joy!",
+    "activities": [
+      { "type": "journaling", "title": "Journaling Prompt", "description": "Write about what made you happy today." },
+      { "type": "positivity", "title": "Share Positivity", "description": "Send a positive message to a friend." }
+    ]
+  },
+  "neutral": {
+    "title": "Boost your mood!",
+    "activities": [
+      { "type": "booster", "title": "Quick Walk", "description": "A short walk can improve your mood and energy." },
+      { "type": "booster", "title": "Stretch", "description": "Take a moment to stretch your body." }
+    ]
+  },
+  "surprised": {
+    "title": "It's okay to be surprised!",
+    "activities": [
+      { "type": "calming", "title": "Calming Message", "description": "Remember to breathe and take things one step at a time." }
+    ]
+  },
+  "fearful": {
+    "title": "Feeling anxious? Let's find some calm.",
+    "activities": [
+      { "type": "calming", "title": "Calming Message", "description": "Your feelings are valid. Take a moment to reassure yourself." }
+    ]
+  },
+  "disgust": {
+    "title": "Let it go.",
+    "activities": [
+      { "type": "calming", "title": "Calming Message", "description": "Acknowledge the feeling and move on." }
+    ]
+  }
+}
